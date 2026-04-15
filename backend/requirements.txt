@@ -1,0 +1,19 @@
+# Web Framework
+fastapi
+uvicorn[standard]
+
+# Database (PostgreSQL via SQLAlchemy async)
+sqlalchemy
+asyncpg
+greenlet
+psycopg2-binary
+
+# Data Validation & Environments
+pydantic[email]
+pydantic-settings
+python-dotenv
+
+# Authentication & Security
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart
