@@ -11,9 +11,19 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
 
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
 class UserResponse(UserBase):
     id: uuid.UUID
     is_verified: bool
     created_at: datetime
     
     model_config = ConfigDict(from_attributes=True)
+
+class TokenData(BaseModel):
+    sub: str
+
+class MessageResponse(BaseModel):
+    message: str
