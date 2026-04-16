@@ -12,7 +12,7 @@ logger.info("Initializing async database engine...")
 # Create the async engine
 engine = create_async_engine(
     settings.DATABASE_URL,
-    echo=settings.DEBUG,
+    echo=False,  # Set to True temporarily if you need to debug raw SQL queries
     future=True
 )
 
@@ -30,5 +30,3 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             logger.error(f"Database session error: {e}")
             await session.rollback()
             raise
-        finally:
-            await session.close()
